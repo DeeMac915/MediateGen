@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 45 20% 98%;
+    --foreground: 30 10% 29%;
+    --card: 45 25% 99%;
+    --card-foreground: 30 10% 29%;
+    --popover: 45 25% 99%;
+    --popover-foreground: 30 10% 29%;
+    --primary: 30 45% 65%;
+    --primary-foreground: 45 25% 99%;
+    --secondary: 35 35% 85%;
+    --secondary-foreground: 30 10% 29%;
+    --muted: 35 20% 92%;
+    --muted-foreground: 30 8% 45%;
+    --accent: 25 50% 75%;
+    --accent-foreground: 30 10% 29%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 35 15% 89%;
+    --input: 35 15% 89%;
+    --ring: 30 45% 65%;
+    --chart-1: 30 45% 65%;
+    --chart-2: 25 50% 75%;
+    --chart-3: 35 35% 85%;
+    --chart-4: 20 55% 70%;
+    --chart-5: 40 40% 80%;
+    --radius: 0.75rem;
+  }
+  .dark {
+    --background: 30 15% 8%;
+    --foreground: 45 20% 95%;
+    --card: 30 15% 10%;
+    --card-foreground: 45 20% 95%;
+    --popover: 30 15% 10%;
+    --popover-foreground: 45 20% 95%;
+    --primary: 30 45% 65%;
+    --primary-foreground: 30 15% 8%;
+    --secondary: 30 10% 20%;
+    --secondary-foreground: 45 20% 95%;
+    --muted: 30 8% 18%;
+    --muted-foreground: 30 8% 60%;
+    --accent: 25 50% 75%;
+    --accent-foreground: 30 15% 8%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 30 8% 18%;
+    --input: 30 8% 18%;
+    --ring: 30 45% 65%;
+    --chart-1: 30 45% 65%;
+    --chart-2: 25 50% 75%;
+    --chart-3: 35 35% 85%;
+    --chart-4: 20 55% 70%;
+    --chart-5: 40 40% 80%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background: linear-gradient(135deg, hsl(var(--background)) 0%, hsl(var(--muted)) 100%);
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/20 backdrop-blur-md border border-white/30;
+  }
+  
+  .glass-dark {
+    @apply bg-black/20 backdrop-blur-md border border-white/10;
+  }
+  
+  .warm-gradient {
+    background: linear-gradient(135deg, hsl(var(--background)) 0%, hsl(var(--muted)) 50%, hsl(var(--accent)) 100%);
+  }
+  
+  .meditation-card {
+    @apply glass rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105;
+  }
+}
